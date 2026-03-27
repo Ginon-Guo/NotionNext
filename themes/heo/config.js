@@ -30,7 +30,7 @@ const CONFIG = {
   // 英雄区显示三个置顶分类
   HEO_HERO_CATEGORY_1: { title: '精选推荐', url: '/tag/推荐' },
   HEO_HERO_CATEGORY_2: { title: '项目投研', url: '/tag/投研' },
-  HEO_HERO_CATEGORY_3: { title: '实用教程', url: '/tag/每日财经' },
+  HEO_HERO_CATEGORY_3: { title: '投资理财', url: '/tag/理财' },
 
   // 英雄区右侧推荐文章标签, 例如 [推荐] , 最多六篇文章; 若留空白''，则推荐最近更新文章
   HEO_HERO_RECOMMEND_POST_TAG: '推荐',
