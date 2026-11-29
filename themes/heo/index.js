@@ -303,7 +303,11 @@ const LayoutSlug = props => {
             <article
               id='article-wrapper'
               itemScope
-              itemType='https://schema.org/Movie'>
+              itemType={
+                post?.type === 'Post'
+                  ? 'https://schema.org/BlogPosting'
+                  : 'https://schema.org/WebPage'
+              }>
               {/* Notion文章主体 */}
               <section
                 className='wow fadeInUp p-5 justify-center mx-auto'
@@ -315,8 +319,8 @@ const LayoutSlug = props => {
                 <WWAds orientation='horizontal' className='w-full' />
               </section>
 
-              {/* 上一篇\下一篇文章 */}
-              <PostAdjacent {...props} />
+              {/* 上一篇\下一篇文章：仅文章类型显示，独立的 Page 页面（如 about）不参与文章流 */}
+              {post?.type === 'Post' && <PostAdjacent {...props} />}
 
               {/* 分享 */}
               <ShareBar post={post} />

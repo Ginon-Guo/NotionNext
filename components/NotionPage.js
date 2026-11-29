@@ -99,21 +99,19 @@ const NotionPage = ({ post, className }) => {
       })
     }
 
-    // 查找所有具有 'notion-collection-page-properties' 类的元素,删除notion自带的页面properties
-    const timer = setTimeout(() => {
-      // 查找所有具有 'notion-collection-page-properties' 类的元素
-      const elements = document.querySelectorAll(
-        '.notion-collection-page-properties'
-      )
+    // 删除 Notion 自带的页面属性表（type / status / date / summary 等）
+    // 样式层已先行隐藏（见 styles/notion.css），这里做 DOM 清理，避免 HTML 里残留属性文本
+    const removePageProperties = () => {
+      document
+        .querySelectorAll('.notion-collection-page-properties')
+        .forEach(element => element.remove())
+    }
+    removePageProperties()
 
-      // 遍历这些元素并将其从 DOM 中移除
-      elements?.forEach(element => {
-        element?.remove()
-      })
-    }, 1000) // 1000 毫秒 = 1 秒
+    // 首屏水合后可能再次补渲染，补两次兜底清理
+    const timers = [300, 1200].map(delay => setTimeout(removePageProperties, delay))
 
-    // 清理定时器，防止组件卸载时执行
-    return () => clearTimeout(timer)
+    return () => timers.forEach(clearTimeout)
   }, [post])
 
   // const cleanBlockMap = cleanBlocksWithWarn(post?.blockMap);

@@ -2087,3 +2087,9 @@ figure.notion-asset-wrapper.notion-asset-wrapper-video > div {
 .notion-gallery {
   padding: 0 16px;
 }
+
+/* 隐藏 Notion 页面自带的属性表（Page 类型会渲染 type/status/date/summary 等原始属性）
+   与服务端结构保持一致：先隐藏再由 NotionPage 组件移除节点，避免首屏闪现 */
+.notion-collection-page-properties {
+  display: none !important;
+}
