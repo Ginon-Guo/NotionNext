@@ -88,6 +88,9 @@ function generateLocalesSitemap(link, allPages, locale) {
   const postFields =
     allPages
       ?.filter(p => p.status === BLOG.NOTION_PROPERTY_NAME.status_publish)
+      // 友链页等外链条目的 slug 是完整 URL 或锚点，拼进 sitemap 会产生
+      // /https://bitcoin.org/ 这类伪 URL，需在生成阶段剔除
+      ?.filter(p => isValidInternalSlug(p?.slug))
       ?.map(post => {
         const slugWithoutLeadingSlash = post?.slug.startsWith('/')
           ? post?.slug?.slice(1)
@@ -101,6 +104,23 @@ function generateLocalesSitemap(link, allPages, locale) {
       }) ?? []
 
   return defaultFields.concat(postFields)
+}
+
+/**
+ * 判断 slug 是否为可收录的站内路径
+ * 外链型条目（友链页）的 slug 是 https://... 或 #，拼进 sitemap 会产生伪 URL
+ * @param {string} slug
+ * @returns {boolean}
+ */
+function isValidInternalSlug(slug) {
+  if (!slug || typeof slug !== 'string') {
+    return false
+  }
+  const value = slug.trim()
+  if (!value || value.startsWith('#') || value.includes('://')) {
+    return false
+  }
+  return true
 }
 
 function getUniqueFields(fields) {
