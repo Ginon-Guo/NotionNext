@@ -186,6 +186,14 @@ const SEO = props => {
       {/* 规范链接：告诉搜索引擎页面的唯一地址 */}
       {canonicalUrl && <link rel='canonical' href={canonicalUrl} />}
 
+      {/* RSS 订阅源声明，便于浏览器与阅读器自动发现 */}
+      <link
+        rel='alternate'
+        type='application/rss+xml'
+        title={siteConfig('TITLE')}
+        href={`${siteConfig('LINK')}/rss/feed.xml`}
+      />
+
       {/* Twitter Card 元数据 */}
       <meta name='twitter:card' content='summary_large_image' />
       <meta name='twitter:site' content={siteConfig('TWITTER_SITE', '@NotionNext')} />
