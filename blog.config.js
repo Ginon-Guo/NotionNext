@@ -8,7 +8,7 @@ const PLACEHOLDER_SITE_HOSTS = [
 ]
 
 /**
- * 规范化站点地址：剔除占位域名、去掉末尾斜杠
+ * 规范化站点地址：剔除占位域名、统一 https、去掉末尾斜杠
  * @param {string} link 原始地址，通常来自环境变量 NEXT_PUBLIC_LINK
  * @param {string} fallback 兜底地址
  * @returns {string} 可安全用于 canonical / og:url / sitemap 的站点地址
@@ -22,10 +22,15 @@ const normalizeSiteLink = (link, fallback = OFFICIAL_SITE_LINK) => {
     if (PLACEHOLDER_SITE_HOSTS.includes(hostname)) {
       return fallback
     }
-    return link.replace(/\/+$/, '')
   } catch (error) {
     return fallback
   }
+  const normalized = link.trim().replace(/\/+$/, '')
+  // 线上站点统一走 https，本地调试地址保持原样
+  const isLocalHost = /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:|$|\/)/.test(
+    normalized
+  )
+  return isLocalHost ? normalized : normalized.replace(/^http:\/\//, 'https://')
 }
 
 const BLOG = {
