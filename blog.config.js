@@ -1,5 +1,33 @@
 // 注: process.env.XX是Vercel的环境变量，配置方式见：https://docs.tangly1024.com/article/how-to-config-notion-next#c4768010ae7d44609b744e79e2f9959a
 
+// 站点正式域名。用于纠正被占位域名覆盖的情况（NotionNext 官方预览域名、已废弃的 vercel 域名）
+const OFFICIAL_SITE_LINK = 'https://blog.ginonhub.com'
+const PLACEHOLDER_SITE_HOSTS = [
+  'preview.tangly1024.com',
+  'ginon.vercel.app'
+]
+
+/**
+ * 规范化站点地址：剔除占位域名、去掉末尾斜杠
+ * @param {string} link 原始地址，通常来自环境变量 NEXT_PUBLIC_LINK
+ * @param {string} fallback 兜底地址
+ * @returns {string} 可安全用于 canonical / og:url / sitemap 的站点地址
+ */
+const normalizeSiteLink = (link, fallback = OFFICIAL_SITE_LINK) => {
+  if (!link || typeof link !== 'string') {
+    return fallback
+  }
+  try {
+    const { hostname } = new URL(link)
+    if (PLACEHOLDER_SITE_HOSTS.includes(hostname)) {
+      return fallback
+    }
+    return link.replace(/\/+$/, '')
+  } catch (error) {
+    return fallback
+  }
+}
+
 const BLOG = {
   API_BASE_URL: process.env.API_BASE_URL || 'https://www.notion.so/api/v3', // API默认请求地址,可以配置成自己的地址例如：https://[xxxxx].notion.site/api/v3
   // Important page_id！！！Duplicate Template from  https://tanghh.notion.site/02ab3b8678004aa69e9e415905ef32a5
@@ -17,7 +45,7 @@ const BLOG = {
 
   AUTHOR: process.env.NEXT_PUBLIC_AUTHOR || 'Ginon', // 您的昵称 例如 tangly1024
   BIO: process.env.NEXT_PUBLIC_BIO || '撸点小羊毛的🧑‍💻', // 作者简介
-  LINK: process.env.NEXT_PUBLIC_LINK || 'https://ginon.vercel.app', // 网站地址
+  LINK: normalizeSiteLink(process.env.NEXT_PUBLIC_LINK), // 网站地址，占位域名会被自动纠正为 OFFICIAL_SITE_LINK
   KEYWORDS: process.env.NEXT_PUBLIC_KEYWORD || 'Notion, 博客', // 网站关键词 英文逗号隔开
   BLOG_FAVICON: process.env.NEXT_PUBLIC_FAVICON || '/favicon.ico', // blog favicon 配置, 默认使用 /public/favicon.ico，支持在线图片，如 https://img.imesong.com/favicon.png
   BEI_AN: process.env.NEXT_PUBLIC_BEI_AN || '', // 备案号 闽ICP备XXXXXX

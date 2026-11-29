@@ -50,6 +50,19 @@ const SEO = props => {
     url = `${url}/${meta.slug}`
     image = meta.image || '/bg_image.jpg'
   }
+
+  // 规范链接：去掉查询参数与末尾斜杠，避免分页、搜索参数造成重复收录
+  const canonicalUrl = (() => {
+    try {
+      const parsed = new URL(url)
+      parsed.search = ''
+      parsed.hash = ''
+      return `${parsed.origin}${parsed.pathname.replace(/\/+$/, '')}`
+    } catch (error) {
+      return ''
+    }
+  })()
+
   const TITLE = siteConfig('TITLE')
   const title = meta?.title || TITLE
   const description = meta?.description || `${siteInfo?.description}`
@@ -150,6 +163,9 @@ const SEO = props => {
       <meta property='og:image:alt' content={title} />
       <meta property='og:site_name' content={siteConfig('TITLE')} />
       <meta property='og:type' content={type} />
+
+      {/* 规范链接：告诉搜索引擎页面的唯一地址 */}
+      {canonicalUrl && <link rel='canonical' href={canonicalUrl} />}
 
       {/* Twitter Card 元数据 */}
       <meta name='twitter:card' content='summary_large_image' />
@@ -388,7 +404,10 @@ const getSEOMeta = (props, router, locale) => {
         slug: post?.slug,
         image: post?.pageCoverThumbnail || `${siteInfo?.pageCover}`,
         category: post?.category?.[0],
-        tags: post?.tags
+        tags: post?.tags,
+        // 文章的发布时间/更新时间：用于 article:* 元信息与 BlogPosting 结构化数据
+        publishDay: post?.publishDay,
+        lastEditedDay: post?.lastEditedDay
       }
   }
 }
