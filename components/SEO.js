@@ -6,6 +6,25 @@ import { useRouter } from 'next/router'
 import { useEffect } from 'react'
 
 /**
+ * 把 Notion 的本地化日期（如 2025-4-16）转成 ISO 8601 日期（2025-04-16）
+ * 结构化数据与 article:* 元信息要求 ISO 8601，否则富媒体摘要校验不通过
+ * @param {string} value 原始日期
+ * @returns {string|undefined}
+ */
+const toIsoDate = value => {
+  if (!value) {
+    return undefined
+  }
+  const matched = String(value).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)
+  if (matched) {
+    const [, year, month, day] = matched
+    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
+  }
+  const parsed = new Date(value)
+  return isNaN(parsed.getTime()) ? undefined : parsed.toISOString().slice(0, 10)
+}
+
+/**
  * 页面的Head头，有用于SEO
  * @param {*} param0
  * @returns
@@ -200,8 +219,8 @@ const SEO = props => {
       {/* 文章特定元数据 */}
       {meta?.type === 'Post' && (
         <>
-          <meta property='article:published_time' content={meta.publishDay} />
-          <meta property='article:modified_time' content={meta.lastEditedDay} />
+          <meta property='article:published_time' content={toIsoDate(meta.publishDay)} />
+          <meta property='article:modified_time' content={toIsoDate(meta.lastEditedDay)} />
           <meta property='article:author' content={AUTHOR} />
           <meta property='article:section' content={category} />
           <meta property='article:tag' content={keywords} />
@@ -270,8 +289,8 @@ const generateStructuredData = (meta, siteInfo, url, image, author) => {
       description: meta.description,
       image: image,
       url: url,
-      datePublished: meta.publishDay,
-      dateModified: meta.lastEditedDay || meta.publishDay,
+      datePublished: toIsoDate(meta.publishDay),
+      dateModified: toIsoDate(meta.lastEditedDay) || toIsoDate(meta.publishDay),
       author: {
         '@type': 'Person',
         name: author
