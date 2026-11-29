@@ -109,6 +109,11 @@ const LayoutBase = props => {
           id='container-inner'
           className={`${HEO_HERO_BODY_REVERSE ? 'flex-row-reverse' : ''} w-full mx-auto lg:flex justify-center relative z-10`}>
           <div className={`w-full h-auto ${className || ''}`}>
+            {/* 列表类页面没有可见主标题，补一个语义 h1；
+                文章页由 PostHeader 里的文章标题承担，避免出现两个 h1 */}
+            {!props.post && router.route !== '/404' && (
+              <h1 className='sr-only'>{siteConfig('TITLE')}</h1>
+            )}
             {/* 主区上部嵌入 */}
             {slotTop}
             {children}
