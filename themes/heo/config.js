@@ -53,7 +53,7 @@ const CONFIG = {
   HEO_INFO_CARD_ICON1: 'fas fa-user',
   HEO_INFO_CARD_URL2: 'https://github.com/Ginon-Guo',
   HEO_INFO_CARD_ICON2: 'fab fa-github',
-  HEO_INFO_CARD_URL3: 'https://ginon.vercel.app',
+  HEO_INFO_CARD_URL3: 'https://blog.ginonhub.com',
   HEO_INFO_CARD_TEXT3: '了解更多',
 
   // 用户技能图标
@@ -120,7 +120,8 @@ const CONFIG = {
   HEO_SOCIAL_CARD_TITLE_1: '交流频道',
   HEO_SOCIAL_CARD_TITLE_2: '加入社群讨论分享(后续开放)',
   HEO_SOCIAL_CARD_TITLE_3: '点击加入社群(后续开放)',
-  HEO_SOCIAL_CARD_URL: 'https://ginon.vercel.app/',
+  // 社群尚未开放，留空则不跳转（旧地址 ginon.vercel.app 已废弃）；开放后填真实社群链接即可恢复跳转
+  HEO_SOCIAL_CARD_URL: '',
 
   // 底部统计面板文案
   HEO_POST_COUNT_TITLE: '文章数:',
