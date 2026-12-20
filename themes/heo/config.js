@@ -60,6 +60,30 @@ const CONFIG = {
   // 用户技能图标
   HEO_GROUP_ICONS: [
     {
+      title_1: 'DeepSeek',
+      img_1: '/images/heo/ai-deepseek.svg',
+      color_1: '#4d6bfe',
+      title_2: 'ChatGPT',
+      img_2: '/images/heo/ai-openai.svg',
+      color_2: '#10a37f'
+    },
+    {
+      title_1: 'Claude',
+      img_1: '/images/heo/ai-claude.svg',
+      color_1: '#d97757',
+      title_2: 'Gemini',
+      img_2: '/images/heo/ai-gemini.svg',
+      color_2: '#4285f4'
+    },
+    {
+      title_1: '豆包',
+      img_1: '/images/heo/ai-doubao.png',
+      color_1: '#ffffff',
+      title_2: '混元',
+      img_2: '/images/heo/ai-hunyuan.png',
+      color_2: '#ffffff'
+    },
+    {
       title_1: 'Btc',
       img_1: '/images/heo/btc.webp',
       color_1: '#989bf8',
