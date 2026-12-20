@@ -318,6 +318,7 @@ function getTopPosts({ latestPosts, allNavPages }) {
  */
 function TodayCard({ cRef, siteInfo }) {
   const link = siteConfig('HEO_HERO_TITLE_LINK', null, CONFIG)
+  const cover = siteConfig('HEO_HERO_TITLE_COVER', null, CONFIG)
   const { locale } = useGlobal()
   // 卡牌是否盖住下层
   const [isCoverUp, setIsCoverUp] = useState(true)
@@ -395,11 +396,11 @@ function TodayCard({ cRef, siteInfo }) {
         {/* 封面图 */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={siteInfo?.pageCover}
+          src={cover || siteInfo?.pageCover}
           id='today-card-cover'
           className={`${
             isCoverUp ? '' : ' pointer-events-none'
-          } hover:scale-110 duration-1000 object-cover cursor-pointer today-card-cover absolute w-full h-full top-0`}
+          } hover:scale-110 duration-1000 object-cover object-top cursor-pointer today-card-cover absolute w-full h-full top-0`}
         />
       </div>
     </div>

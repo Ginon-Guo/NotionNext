@@ -24,6 +24,7 @@ const CONFIG = {
   HEO_HERO_TITLE_4: 'A 股每日复盘',
   HEO_HERO_TITLE_5: '市场纪事',
   HEO_HERO_TITLE_LINK: 'https://trading-review.ginonhub.com/',
+  HEO_HERO_TITLE_COVER: '/images/market-review-home.png',
   // 英雄区遮罩文字
   HEO_HERO_COVER_TITLE: '随便逛逛',
 
