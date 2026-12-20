@@ -18,15 +18,15 @@ const CONFIG = {
   HEO_HERO_BODY_REVERSE: false,
 
   // 英雄区(首页顶部大卡)
-  HEO_HERO_TITLE_1: '加密区块',
-  HEO_HERO_TITLE_2: '探索去中心',
+  HEO_HERO_TITLE_1: '硅基时代',
+  HEO_HERO_TITLE_2: '探索AGENT',
   HEO_HERO_TITLE_3: 'Ginon',
   HEO_HERO_TITLE_4: 'A 股每日复盘',
   HEO_HERO_TITLE_5: '市场纪事',
   HEO_HERO_TITLE_LINK: 'https://trading-review.ginonhub.com/',
   HEO_HERO_TITLE_COVER: '/images/market-review-home.png',
   // 英雄区遮罩文字
-  HEO_HERO_COVER_TITLE: ['硅基时代', '探索AGENT'],
+  HEO_HERO_COVER_TITLE: '随便逛逛',
 
   // 英雄区显示三个置顶分类
   HEO_HERO_CATEGORY_1: { title: '精选推荐', url: '/tag/推荐' },
