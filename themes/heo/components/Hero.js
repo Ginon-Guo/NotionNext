@@ -317,7 +317,6 @@ function getTopPosts({ latestPosts, allNavPages }) {
  * @returns
  */
 function TodayCard({ cRef, siteInfo }) {
-  const router = useRouter()
   const link = siteConfig('HEO_HERO_TITLE_LINK', null, CONFIG)
   const { locale } = useGlobal()
   // 卡牌是否盖住下层
@@ -344,11 +343,11 @@ function TodayCard({ cRef, siteInfo }) {
   }
 
   /**
-   * 点击卡片跳转的链接
+   * 点击卡片跳转的链接（新标签页打开站点）
    * @param {*} e
    */
   function handleCardClick(e) {
-    router.push(link)
+    window.open(link, '_blank', 'noopener,noreferrer')
   }
 
   return (
