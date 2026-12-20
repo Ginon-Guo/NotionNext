@@ -26,7 +26,7 @@ const CONFIG = {
   HEO_HERO_TITLE_LINK: 'https://trading-review.ginonhub.com/',
   HEO_HERO_TITLE_COVER: '/images/market-review-home.png',
   // 英雄区遮罩文字
-  HEO_HERO_COVER_TITLE: '随便逛逛',
+  HEO_HERO_COVER_TITLE: ['硅基时代', '探索AGENT'],
 
   // 英雄区显示三个置顶分类
   HEO_HERO_CATEGORY_1: { title: '精选推荐', url: '/tag/推荐' },
