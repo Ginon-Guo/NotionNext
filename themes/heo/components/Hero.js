@@ -1,11 +1,9 @@
 // import Image from 'next/image'
-import { ArrowSmallRight, PlusSmall } from '@/components/HeroIcons'
+import { ArrowSmallRight } from '@/components/HeroIcons'
 import LazyImage from '@/components/LazyImage'
 import { siteConfig } from '@/lib/config'
-import { useGlobal } from '@/lib/global'
 import SmartLink from '@/components/SmartLink'
 import { useRouter } from 'next/router'
-import { useImperativeHandle, useRef, useState } from 'react'
 import CONFIG from '../config'
 
 /**
@@ -219,11 +217,6 @@ function GroupMenu() {
  */
 function TopGroup(props) {
   const { latestPosts, allNavPages, siteInfo } = props
-  const { locale } = useGlobal()
-  const todayCardRef = useRef()
-  function handleMouseLeave() {
-    todayCardRef.current.coverUp()
-  }
 
   // 获取置顶推荐文章
   const topPosts = getTopPosts({ latestPosts, allNavPages })
@@ -231,7 +224,6 @@ function TopGroup(props) {
   return (
     <div
       id='hero-right-wrapper'
-      onMouseLeave={handleMouseLeave}
       className='flex-1 relative w-full'>
       {/* 置顶推荐文章 */}
       <div
@@ -260,7 +252,7 @@ function TopGroup(props) {
         })}
       </div>
       {/* 一个大的跳转文章卡片 */}
-      <TodayCard cRef={todayCardRef} siteInfo={siteInfo} />
+      <TodayCard siteInfo={siteInfo} />
     </div>
   )
 }
@@ -316,94 +308,37 @@ function getTopPosts({ latestPosts, allNavPages }) {
  * 英雄区右侧，今日卡牌
  * @returns
  */
-function TodayCard({ cRef, siteInfo }) {
-  const router = useRouter()
+function TodayCard({ siteInfo }) {
   const link = siteConfig('HEO_HERO_TITLE_LINK', null, CONFIG)
-  const { locale } = useGlobal()
-  // 卡牌是否盖住下层
-  const [isCoverUp, setIsCoverUp] = useState(true)
-
-  /**
-   * 外部可以调用此方法
-   */
-  useImperativeHandle(cRef, () => {
-    return {
-      coverUp: () => {
-        setIsCoverUp(true)
-      }
-    }
-  })
-
-  /**
-   * 查看更多
-   * @param {*} e
-   */
-  function handleClickShowMore(e) {
-    e.stopPropagation()
-    setIsCoverUp(false)
-  }
-
-  /**
-   * 点击卡片跳转的链接
-   * @param {*} e
-   */
-  function handleCardClick(e) {
-    router.push(link)
-  }
 
   return (
-    <div
+    <a
       id='today-card'
-      className={`${
-        isCoverUp ? ' ' : 'pointer-events-none'
-      } overflow-hidden absolute hidden xl:flex flex-1 flex-col h-full top-0 w-full`}>
-      <div
-        id='card-body'
-        onClick={handleCardClick}
-        className={`${
-          isCoverUp
-            ? 'opacity-100 cursor-pointer'
-            : 'opacity-0 transform scale-110 pointer-events-none'
-        } shadow transition-all duration-200 today-card h-full bg-black rounded-xl relative overflow-hidden flex items-end`}>
-        {/* 卡片文字信息 */}
-        <div
-          id='today-card-info'
-          className='flex justify-between w-full relative text-white p-10 items-end'>
-          <div className='flex flex-col'>
-            <div className='text-xs font-light'>
-              {siteConfig('HEO_HERO_TITLE_4', null, CONFIG)}
-            </div>
-            <div className='text-3xl font-bold'>
-              {siteConfig('HEO_HERO_TITLE_5', null, CONFIG)}
-            </div>
-          </div>
-          {/* 查看更多的按钮 */}
-          <div
-            onClick={handleClickShowMore}
-            className={`'${isCoverUp ? '' : 'hidden pointer-events-none'} z-10 group flex items-center px-3 h-10 justify-center  rounded-3xl
-            glassmorphism transition-colors duration-100 `}>
-            <PlusSmall
-              className={
-                'group-hover:rotate-180 duration-500 transition-all w-6 h-6 mr-2 bg-white rounded-full stroke-black'
-              }
-            />
-            <div id='more' className='select-none'>
-              {locale.COMMON.RECOMMEND_POSTS}
-            </div>
-          </div>
-        </div>
-
-        {/* 封面图 */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+      href={link}
+      className='group relative flex h-36 w-full overflow-hidden rounded-xl bg-slate-900 shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 xl:absolute xl:top-0 xl:h-full'>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {siteInfo?.pageCover && (
         <img
-          src={siteInfo?.pageCover}
-          id='today-card-cover'
-          className={`${
-            isCoverUp ? '' : ' pointer-events-none'
-          } hover:scale-110 duration-1000 object-cover cursor-pointer today-card-cover absolute w-full h-full top-0`}
+          src={siteInfo.pageCover}
+          alt=''
+          className='absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105'
         />
+      )}
+      <div className='absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent' />
+      <div className='relative mt-auto flex w-full items-end justify-between gap-3 p-5 text-white xl:p-10'>
+        <div className='flex flex-col'>
+          <span className='text-xs font-light xl:text-sm'>
+            {siteConfig('HEO_HERO_TITLE_4', null, CONFIG)}
+          </span>
+          <span className='text-2xl font-bold xl:text-4xl'>
+            {siteConfig('HEO_HERO_TITLE_5', null, CONFIG)}
+          </span>
+        </div>
+        <span className='glassmorphism shrink-0 rounded-3xl px-3 py-2 text-sm'>
+          进入复盘 →
+        </span>
       </div>
-    </div>
+    </a>
   )
 }
 
