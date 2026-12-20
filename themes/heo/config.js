@@ -21,9 +21,9 @@ const CONFIG = {
   HEO_HERO_TITLE_1: '加密区块',
   HEO_HERO_TITLE_2: '探索去中心',
   HEO_HERO_TITLE_3: 'Ginon',
-  HEO_HERO_TITLE_4: 'A 股每日复盘',
-  HEO_HERO_TITLE_5: '市场纪事',
-  HEO_HERO_TITLE_LINK: 'https://trading-review.ginonhub.com/',
+  HEO_HERO_TITLE_4: '今日行情',
+  HEO_HERO_TITLE_5: 'Today Cryptocurrency Prices',
+  HEO_HERO_TITLE_LINK: 'https://coinmarketcap.com/',
   // 英雄区遮罩文字
   HEO_HERO_COVER_TITLE: '随便逛逛',
 
