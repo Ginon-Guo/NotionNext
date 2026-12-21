@@ -60,85 +60,86 @@ const CONFIG = {
   // 用户技能图标
   HEO_GROUP_ICONS: [
     {
-      title_1: 'DeepSeek',
-      img_1: '/images/heo/ai-deepseek.svg',
-      color_1: '#4d6bfe',
-      title_2: 'ChatGPT',
-      img_2: '/images/heo/ai-openai.svg',
-      color_2: '#10a37f'
-    },
-    {
-      title_1: 'Claude',
-      img_1: '/images/heo/ai-claude.svg',
-      color_1: '#d97757',
-      title_2: 'Gemini',
-      img_2: '/images/heo/ai-gemini.svg',
-      color_2: '#4285f4'
-    },
-    {
-      title_1: '豆包',
-      img_1: '/images/heo/ai-doubao.png',
-      color_1: '#ffffff',
-      title_2: '混元',
-      img_2: '/images/heo/ai-hunyuan.png',
-      color_2: '#ffffff'
-    },
-    {
-      title_1: 'Btc',
-      img_1: '/images/heo/btc.webp',
-      color_1: '#989bf8',
-      title_2: 'Metamask',
-      img_2: '/images/heo/Metamask.webp',
-      color_2: '#ffffff'
-    },
-    {
-      title_1: 'Docker',
-      img_1: '/images/heo/20231108a540b2862d26f8850172e4ea58ed075102.webp',
-      color_1: '#57b6e6',
-      title_2: 'Chainlink',
-      img_2: '/images/heo/chainlink.webp',
-      color_2: '#4082c3'
-    },
-    {
-      title_1: 'Eth',
-      img_1: '/images/heo/eth.webp',
-      color_1: '#ffffff',
+      title_1: 'ChatGPT',
+      img_1: '/images/heo/ai-openai.svg',
+      color_1: '#10a37f',
       title_2: 'Python',
       img_2: '/images/heo/20235c0731cd4c0c95fc136a8db961fdf963071502.webp',
       color_2: '#ffffff'
     },
     {
-      title_1: 'Swift',
-      img_1: '/images/heo/202328bbee0b314297917b327df4a704db5c072402.webp',
-      color_1: '#eb6840',
-      title_2: 'Truffle',
-      img_2: '/images/heo/truffle.webp',
-      color_2: '#8f55ba'
+      title_1: 'DeepSeek',
+      img_1: '/images/heo/ai-deepseek.svg',
+      color_1: '#4d6bfe',
+      title_2: 'Eth',
+      img_2: '/images/heo/eth.webp',
+      color_2: '#ffffff'
     },
     {
-      title_1: 'Sol',
-      img_1: '/images/heo/sol.webp',
-      color_1: '#000000',
-      title_2: 'CSS3',
-      img_2: '/images/heo/20237c548846044a20dad68a13c0f0e1502f074602.webp',
-      color_2: '#2c51db'
+      title_1: '豆包',
+      img_1: '/images/heo/ai-doubao.png',
+      color_1: '#ffffff',
+      title_2: 'Sol',
+      img_2: '/images/heo/sol.webp',
+      color_2: '#000000'
     },
     {
-      title_1: 'JS',
-      img_1: '/images/heo/2023786e7fc488f453d5fb2be760c96185c0075502.webp',
-      color_1: '#f7cb4f',
-      title_2: 'HTML',
-      img_2: '/images/heo/202372b4d760fd8a497d442140c295655426070302.webp',
-      color_2: '#e9572b'
+      title_1: 'CSS3',
+      img_1: '/images/heo/20237c548846044a20dad68a13c0f0e1502f074602.webp',
+      color_1: '#2c51db',
+      title_2: 'Gemini',
+      img_2: '/images/heo/ai-gemini.svg',
+      color_2: '#4285f4'
+    },
+    {
+      title_1: 'Chainlink',
+      img_1: '/images/heo/chainlink.webp',
+      color_1: '#4082c3',
+      title_2: '混元',
+      img_2: '/images/heo/ai-hunyuan.png',
+      color_2: '#ffffff'
     },
     {
       title_1: 'Git',
       img_1: '/images/heo/2023ffa5707c4e25b6beb3e6a3d286ede4c6071102.webp',
       color_1: '#df5b40',
+      title_2: 'Docker',
+      img_2: '/images/heo/20231108a540b2862d26f8850172e4ea58ed075102.webp',
+      color_2: '#57b6e6'
+    },
+    {
+      title_1: 'HTML',
+      img_1: '/images/heo/202372b4d760fd8a497d442140c295655426070302.webp',
+      color_1: '#e9572b',
+      title_2: 'Claude',
+      img_2: '/images/heo/ai-claude.svg',
+      color_2: '#d97757'
+    },
+    {
+      title_1: 'Swift',
+      img_1: '/images/heo/202328bbee0b314297917b327df4a704db5c072402.webp',
+      color_1: '#eb6840',
       title_2: 'Doge',
       img_2: '/images/heo/doge.webp',
       color_2: '#1f1f1f'
+    },
+    {
+      title_1: 'Btc',
+      img_1: '/images/heo/btc.webp',
+      color_1: '#989bf8',
+      title_2: 'Truffle',
+      img_2: '/images/heo/truffle.webp',
+      color_2: '#8f55ba'
+    },
+    {
+      title_1: 'JS',
+      img_1: '/images/heo/2023786e7fc488f453d5fb2be760c96185c0075502.webp',
+      color_1: '#f7cb4f',
+      title_2: 'Metamask',
+      img_2: '/images/heo/Metamask.webp',
+      color_2: '#ffffff'
     }
+
   ],
 
   HEO_SOCIAL_CARD: true, // 是否显示右侧，点击加入社群按钮
