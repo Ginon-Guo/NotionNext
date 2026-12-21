@@ -136,7 +136,7 @@ const CONFIG = {
       img_1: '/images/heo/2023786e7fc488f453d5fb2be760c96185c0075502.webp',
       color_1: '#f7cb4f',
       title_2: 'Metamask',
-      img_2: '/images/heo/Metamask.webp',
+      img_2: '/images/heo/metamask.webp',
       color_2: '#ffffff'
     }
 
