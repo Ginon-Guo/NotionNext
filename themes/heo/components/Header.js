@@ -132,6 +132,99 @@ const Header = props => {
         }
       `}</style>
 
+      <style jsx global>{`
+        #nav {
+          --nav-glass: rgba(245, 247, 255, 0.76);
+          --nav-pill: rgba(233, 237, 255, 0.68);
+          --nav-edge: rgba(255, 255, 255, 0.88);
+          --nav-line: rgba(105, 119, 181, 0.18);
+          --nav-hover: rgba(99, 102, 241, 0.13);
+          --nav-shadow: rgba(65, 76, 132, 0.12);
+        }
+
+        .dark #nav,
+        #nav[data-cover='true'] {
+          --nav-glass: rgba(27, 31, 45, 0.78);
+          --nav-pill: rgba(48, 54, 78, 0.7);
+          --nav-edge: rgba(195, 204, 255, 0.2);
+          --nav-line: rgba(170, 183, 235, 0.18);
+          --nav-hover: rgba(165, 180, 252, 0.18);
+          --nav-shadow: rgba(0, 0, 0, 0.24);
+        }
+
+        #nav::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          pointer-events: none;
+          background: var(--nav-glass);
+          border-bottom: 1px solid var(--nav-line);
+          box-shadow: inset 0 1px 0 var(--nav-edge);
+          backdrop-filter: blur(18px) saturate(145%);
+          -webkit-backdrop-filter: blur(18px) saturate(145%);
+        }
+
+        #nav.is-scrolled::before {
+          box-shadow: inset 0 1px 0 var(--nav-edge), 0 4px 18px var(--nav-shadow);
+        }
+
+        #nav #nav-mobile,
+        #nav .blog-nav-actions {
+          background: var(--nav-pill);
+          border: 1px solid var(--nav-edge);
+          border-radius: 999px;
+          box-shadow: inset 0 1px 0 var(--nav-edge), 0 2px 9px var(--nav-shadow);
+        }
+
+        #nav #nav-mobile {
+          width: auto;
+          padding: 3px 6px;
+          gap: 2px;
+        }
+
+        #nav #nav-mobile > div > a,
+        #nav #nav-mobile > div > div {
+          border-radius: 999px;
+        }
+
+        #nav #nav-mobile > div > a:hover,
+        #nav #nav-mobile > div > div:hover {
+          background: var(--nav-hover);
+        }
+
+        #nav #nav-mobile > div > ul {
+          background: var(--nav-glass);
+          border: 1px solid var(--nav-line);
+          box-shadow: 0 8px 24px var(--nav-shadow);
+          backdrop-filter: blur(18px) saturate(145%) !important;
+          -webkit-backdrop-filter: blur(18px) saturate(145%);
+        }
+
+        #nav .blog-nav-actions {
+          width: auto;
+          padding: 2px 5px;
+        }
+
+        @supports not (backdrop-filter: blur(1px)) {
+          #nav::before {
+            background: rgb(245, 247, 255);
+          }
+          .dark #nav::before,
+          #nav[data-cover='true']::before {
+            background: rgb(27, 31, 45);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          #nav,
+          #nav #nav-mobile,
+          #nav #nav-mobile > div > ul {
+            transition-duration: 0.01ms !important;
+          }
+        }
+      `}</style>
+
       {/* fixed时留白高度 */}
       {fixedNav && !document?.querySelector('#post-bg') && (
         <div className='h-16'></div>
@@ -140,10 +233,11 @@ const Header = props => {
       {/* 顶部导航菜单栏 */}
       <nav
         id='nav'
+        data-cover={textWhite ? 'true' : 'false'}
         className={`z-20 h-16 top-0 w-full duration-300 transition-all
-            ${fixedNav ? 'fixed' : 'relative bg-transparent'} 
+            ${fixedNav ? 'fixed' : 'relative'}
             ${textWhite ? 'text-white ' : 'text-black dark:text-white'}  
-            ${navBgWhite ? 'bg-white dark:bg-[#18171d] shadow' : 'bg-transparent'}`}>
+            ${navBgWhite ? 'is-scrolled' : ''}`}>
         <div className='flex h-full mx-auto justify-between items-center max-w-[86rem] px-6'>
           {/* 左侧logo */}
           <Logo {...props} />
@@ -166,7 +260,7 @@ const Header = props => {
           </div>
 
           {/* 右侧固定 */}
-          <div className='flex flex-shrink-0 justify-end items-center w-48'>
+          <div className='blog-nav-actions flex flex-shrink-0 justify-end items-center'>
             <RandomPostButton {...props} />
             <SearchButton {...props} />
             {!JSON.parse(siteConfig('THEME_SWITCH')) && (
