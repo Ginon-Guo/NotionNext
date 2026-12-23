@@ -28,6 +28,59 @@ const COLUMN_LIST_CLASS =
 const COLUMN_LINK_CLASS =
   'w-fit hover:text-gray-900 dark:hover:text-gray-100 hover:underline underline-offset-4'
 
+// 每列最多展示的行数，超出后自动换到下一列并与其他列顶部对齐
+const MAX_ROWS_PER_COLUMN = 4
+
+const chunkItems = items => {
+  const chunks = []
+  for (let i = 0; i < items.length; i += MAX_ROWS_PER_COLUMN) {
+    chunks.push(items.slice(i, i + MAX_ROWS_PER_COLUMN))
+  }
+  return chunks.length > 0 ? chunks : [[]]
+}
+
+/**
+ * 单个链接列（标题 + 纵向链接）
+ * showTitle=false 时标题仍占位但不可见，保证续列链接与首列顶部对齐
+ */
+const LinkColumn = ({ id, title, items, showTitle = true }) => (
+  <div id={id} className='min-w-[7rem]'>
+    <div
+      className={`${COLUMN_TITLE_CLASS} ${showTitle ? '' : 'invisible select-none'}`}>
+      {title}
+    </div>
+    <div className={COLUMN_LIST_CLASS}>
+      {items.length > 0 ? (
+        items.map((item, index) =>
+          item.href ? (
+            <a
+              key={item.key || index}
+              href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+              title={item.desc || item.title || item.name}
+              className={COLUMN_LINK_CLASS}>
+              {item.name || item.title}
+            </a>
+          ) : (
+            <span
+              key={item.key || index}
+              title={item.desc}
+              className='opacity-50 cursor-default'>
+              {item.name || item.title}
+              {item.pending && (
+                <span className='ml-0.5 text-[11px]'>（筹备中）</span>
+              )}
+            </span>
+          )
+        )
+      ) : (
+        <span className='opacity-50'>暂无</span>
+      )}
+    </div>
+  </div>
+)
+
 const Footer = props => {
   const BEI_AN = siteConfig('BEI_AN')
   const BEI_AN_LINK = siteConfig('BEI_AN_LINK')
@@ -57,6 +110,57 @@ const Footer = props => {
         { title: '文章分类', slug: '/category' },
         { title: '文章标签', slug: '/tag' }
       ]
+
+  // 各链接组统一成 { title, desc, href, external, pending } 结构
+  const toMenuItems = list =>
+    list.map((item, index) => {
+      const href = item.href || item.slug || '#'
+      return {
+        key: item.id || index,
+        title: item.title || item.name,
+        href,
+        external: /^https?:\/\//.test(href)
+      }
+    })
+
+  const groups = [
+    {
+      id: 'footer-sites',
+      title: 'Ginon 站点',
+      items: GINON_SITES.map(site => ({
+        key: site.name,
+        name: site.name,
+        desc: site.desc,
+        href: site.href,
+        external: !!site.href,
+        pending: !site.href
+      }))
+    },
+    {
+      id: 'footer-friends',
+      title: '友链',
+      items: toMenuItems(friendLinks)
+    },
+    {
+      id: 'footer-archive',
+      title: '往期',
+      items: toMenuItems(archiveLinks)
+    }
+  ]
+
+  // 每组按每列最多 4 项切片，超出部分另起一列
+  const columns = []
+  groups.forEach(group => {
+    chunkItems(group.items).forEach((chunk, index) => {
+      columns.push({
+        ...group,
+        key: `${group.id}-${index}`,
+        id: index === 0 ? group.id : `${group.id}-${index}`,
+        items: chunk,
+        showTitle: index === 0
+      })
+    })
+  })
 
   return (
     <footer className='relative flex-shrink-0 bg-white dark:bg-[#1a191d] justify-center text-center m-auto w-full leading-6  text-gray-600 dark:text-gray-100 text-sm'>
@@ -91,85 +195,13 @@ const Footer = props => {
             </div>
           </div>
 
-          {/* 右：分列链接 */}
+          {/* 右：分列链接（每列最多 4 项，超出自动换列） */}
           <div
             id='footer-columns'
-            className='flex-1 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-8'>
-            {/* Ginon 站点 */}
-            <div id='footer-sites'>
-              <div className={COLUMN_TITLE_CLASS}>Ginon 站点</div>
-              <div className={COLUMN_LIST_CLASS}>
-                {GINON_SITES.map(site =>
-                  site.href ? (
-                    <a
-                      key={site.name}
-                      href={site.href}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      title={site.desc}
-                      className={COLUMN_LINK_CLASS}>
-                      {site.name}
-                    </a>
-                  ) : (
-                    <span
-                      key={site.name}
-                      title={site.desc}
-                      className='opacity-50 cursor-default'>
-                      {site.name}
-                      <span className='ml-0.5 text-[11px]'>（筹备中）</span>
-                    </span>
-                  )
-                )}
-              </div>
-            </div>
-
-            {/* 友链 */}
-            <div id='footer-friends'>
-              <div className={COLUMN_TITLE_CLASS}>友链</div>
-              <div className={COLUMN_LIST_CLASS}>
-                {friendLinks.length > 0 ? (
-                  friendLinks.map((item, index) => {
-                    const href = item.href || item.slug || '#'
-                    const isExternal = /^https?:\/\//.test(href)
-                    return (
-                      <a
-                        key={item.id || index}
-                        href={href}
-                        target={isExternal ? '_blank' : undefined}
-                        rel={isExternal ? 'noopener noreferrer' : undefined}
-                        title={item.title || item.name}
-                        className={COLUMN_LINK_CLASS}>
-                        {item.title || item.name || '友链'}
-                      </a>
-                    )
-                  })
-                ) : (
-                  <span className='opacity-50'>暂无</span>
-                )}
-              </div>
-            </div>
-
-            {/* 往期 */}
-            <div id='footer-archive'>
-              <div className={COLUMN_TITLE_CLASS}>往期</div>
-              <div className={COLUMN_LIST_CLASS}>
-                {archiveLinks.map((item, index) => {
-                  const href = item.href || item.slug || '#'
-                  const isExternal = /^https?:\/\//.test(href)
-                  return (
-                    <a
-                      key={item.id || index}
-                      href={href}
-                      target={isExternal ? '_blank' : undefined}
-                      rel={isExternal ? 'noopener noreferrer' : undefined}
-                      title={item.title || item.name}
-                      className={COLUMN_LINK_CLASS}>
-                      {item.title || item.name}
-                    </a>
-                  )
-                })}
-              </div>
-            </div>
+            className='flex-1 flex flex-wrap gap-x-12 gap-y-8 content-start'>
+            {columns.map(col => (
+              <LinkColumn key={col.key} {...col} />
+            ))}
           </div>
         </div>
 
