@@ -7,7 +7,7 @@ import { handleEmailClick } from '@/lib/plugins/mailEncrypt'
  * @returns {JSX.Element}
  * @constructor
  */
-const SocialButton = () => {
+const SocialButton = ({ align = 'center', compact = false }) => {
   const CONTACT_GITHUB = siteConfig('CONTACT_GITHUB')
   const CONTACT_TWITTER = siteConfig('CONTACT_TWITTER')
   const CONTACT_TELEGRAM = siteConfig('CONTACT_TELEGRAM')
@@ -22,8 +22,10 @@ const SocialButton = () => {
   const emailIcon = useRef(null)
 
   return (
-    <div className='w-full justify-center flex-wrap flex'>
-      <div className='space-x-12 text-3xl text-gray-600 dark:text-gray-300 '>
+    <div
+      className={`w-full flex-wrap flex ${align === 'start' ? 'justify-start' : 'justify-center'}`}>
+      <div
+        className={`flex items-center ${compact ? 'gap-x-5 text-lg' : 'space-x-12 text-3xl'} text-gray-600 dark:text-gray-300 `}>
         {CONTACT_GITHUB && (
           <a
             target='_blank'
