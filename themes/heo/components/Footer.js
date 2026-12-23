@@ -7,6 +7,20 @@ import SocialButton from './SocialButton'
  * 页脚
  * @returns
  */
+// 个人站点矩阵（与 ginonhub.com 门户保持一致；未上线站点不提供链接）
+const GINON_SITES = [
+  { name: 'Ginon', desc: '个人门户', href: 'https://www.ginonhub.com' },
+  { name: '博客', desc: '文章与随笔', href: 'https://blog.ginonhub.com' },
+  { name: '财经', desc: '财经工具', href: 'https://finance.ginonhub.com' },
+  {
+    name: '交易复盘',
+    desc: 'A 股复盘归档',
+    href: 'https://trading.ginonhub.com'
+  },
+  { name: '旅行', desc: '筹备中' },
+  { name: '摄影', desc: '筹备中' }
+]
+
 const Footer = () => {
   const BEI_AN = siteConfig('BEI_AN')
   const BEI_AN_LINK = siteConfig('BEI_AN_LINK')
@@ -25,6 +39,36 @@ const Footer = () => {
       </div>
 
       <br />
+
+      {/* 个人站点入口 */}
+      <div
+        id='footer-sites'
+        className='flex flex-wrap justify-center items-center gap-x-4 gap-y-1 px-6 pb-4 text-xs text-gray-500 dark:text-gray-400'>
+        <span className='font-semibold text-gray-600 dark:text-gray-300'>
+          Ginon 站点
+        </span>
+        {GINON_SITES.map(site =>
+          site.href ? (
+            <a
+              key={site.name}
+              href={site.href}
+              target='_blank'
+              rel='noopener noreferrer'
+              title={site.desc}
+              className='hover:text-gray-800 dark:hover:text-gray-200 hover:underline underline-offset-2'>
+              {site.name}
+            </a>
+          ) : (
+            <span
+              key={site.name}
+              title={site.desc}
+              className='opacity-60 cursor-default'>
+              {site.name}
+              <span className='ml-0.5 text-[10px]'>（筹备中）</span>
+            </span>
+          )
+        )}
+      </div>
 
       {/* 底部页面信息 */}
       <div
