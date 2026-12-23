@@ -40,74 +40,77 @@ const Footer = () => {
 
       <br />
 
-      {/* 个人站点入口 */}
-      <div
-        id='footer-sites'
-        className='flex flex-wrap justify-center items-center gap-x-4 gap-y-1 px-6 pb-4 text-xs text-gray-500 dark:text-gray-400'>
-        <span className='font-semibold text-gray-600 dark:text-gray-300'>
-          Ginon 站点
-        </span>
-        {GINON_SITES.map(site =>
-          site.href ? (
-            <a
-              key={site.name}
-              href={site.href}
-              target='_blank'
-              rel='noopener noreferrer'
-              title={site.desc}
-              className='hover:text-gray-800 dark:hover:text-gray-200 hover:underline underline-offset-2'>
-              {site.name}
-            </a>
-          ) : (
-            <span
-              key={site.name}
-              title={site.desc}
-              className='opacity-60 cursor-default'>
-              {site.name}
-              <span className='ml-0.5 text-[10px]'>（筹备中）</span>
-            </span>
-          )
-        )}
-      </div>
-
-      {/* 底部页面信息 */}
+      {/* 底部页脚：站点矩阵与版权信息合并 */}
       <div
         id='footer-bottom'
-        className='w-full h-20 flex flex-col p-3 lg:flex-row justify-between px-6 items-center bg-[#f1f3f7] dark:bg-[#21232A] border-t dark:border-t-[#3D3D3F]'>
-        <div id='footer-bottom-left' className='text-center lg:text-start'>
-          <PoweredBy />
-          <div className='flex gap-x-1'>
-            <CopyRightDate />
-            <a
-              href={'/about'}
-              className='underline font-semibold dark:text-gray-300 '>
-              {siteConfig('AUTHOR')}
-            </a>
-            {BIO && <span className='mx-1'> | {BIO}</span>}
-          </div>
+        className='w-full flex flex-col bg-[#f1f3f7] dark:bg-[#21232A] border-t dark:border-t-[#3D3D3F]'>
+        {/* 个人站点入口 */}
+        <div
+          id='footer-sites'
+          className='flex flex-wrap justify-center items-center gap-x-4 gap-y-1 px-6 pt-4 pb-3 text-xs text-gray-500 dark:text-gray-400 border-b border-gray-200/70 dark:border-b-[#3D3D3F]'>
+          <span className='font-semibold text-gray-600 dark:text-gray-300'>
+            Ginon 站点
+          </span>
+          {GINON_SITES.map(site =>
+            site.href ? (
+              <a
+                key={site.name}
+                href={site.href}
+                target='_blank'
+                rel='noopener noreferrer'
+                title={site.desc}
+                className='hover:text-gray-800 dark:hover:text-gray-200 hover:underline underline-offset-2'>
+                {site.name}
+              </a>
+            ) : (
+              <span
+                key={site.name}
+                title={site.desc}
+                className='opacity-60 cursor-default'>
+                {site.name}
+                <span className='ml-0.5 text-[10px]'>（筹备中）</span>
+              </span>
+            )
+          )}
         </div>
 
-        <div id='footer-bottom-right'>
-          {BEI_AN && (
-            <>
-              <i className='fas fa-shield-alt' />{' '}
-              <a href={BEI_AN_LINK} className='mr-2'>
-                {siteConfig('BEI_AN')}
+        {/* 版权与备案信息 */}
+        <div className='w-full flex flex-col p-3 lg:flex-row justify-between px-6 items-center'>
+          <div id='footer-bottom-left' className='text-center lg:text-start'>
+            <PoweredBy />
+            <div className='flex gap-x-1'>
+              <CopyRightDate />
+              <a
+                href={'/about'}
+                className='underline font-semibold dark:text-gray-300 '>
+                {siteConfig('AUTHOR')}
               </a>
-            </>
-          )}
-          <BeiAnGongAn />
+              {BIO && <span className='mx-1'> | {BIO}</span>}
+            </div>
+          </div>
 
-          <span className='hidden busuanzi_container_site_pv'>
-            <i className='fas fa-eye' />
-            <span className='px-1 busuanzi_value_site_pv'> </span>{' '}
-          </span>
-          <span className='pl-2 hidden busuanzi_container_site_uv'>
-            <i className='fas fa-users' />{' '}
-            <span className='px-1 busuanzi_value_site_uv'> </span>{' '}
-          </span>
+          <div id='footer-bottom-right'>
+            {BEI_AN && (
+              <>
+                <i className='fas fa-shield-alt' />{' '}
+                <a href={BEI_AN_LINK} className='mr-2'>
+                  {siteConfig('BEI_AN')}
+                </a>
+              </>
+            )}
+            <BeiAnGongAn />
 
-          {/* <h1 className='text-xs pt-4 text-light-400 dark:text-gray-400'>{title} {siteConfig('BIO') && <>|</>} {siteConfig('BIO')}</h1> */}
+            <span className='hidden busuanzi_container_site_pv'>
+              <i className='fas fa-eye' />
+              <span className='px-1 busuanzi_value_site_pv'> </span>{' '}
+            </span>
+            <span className='pl-2 hidden busuanzi_container_site_uv'>
+              <i className='fas fa-users' />{' '}
+              <span className='px-1 busuanzi_value_site_uv'> </span>{' '}
+            </span>
+
+            {/* <h1 className='text-xs pt-4 text-light-400 dark:text-gray-400'>{title} {siteConfig('BIO') && <>|</>} {siteConfig('BIO')}</h1> */}
+          </div>
         </div>
       </div>
     </footer>
