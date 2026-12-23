@@ -21,10 +21,22 @@ const GINON_SITES = [
   { name: '摄影', desc: '筹备中' }
 ]
 
-const Footer = () => {
+const Footer = props => {
   const BEI_AN = siteConfig('BEI_AN')
   const BEI_AN_LINK = siteConfig('BEI_AN_LINK')
   const BIO = siteConfig('BIO')
+
+  // 导航菜单里的「友链」项：有子菜单时一起摊到页脚，无子菜单时回退为友链入口
+  const friendMenu = (props.customMenu || []).find(
+    menu =>
+      menu?.slug === 'links' || menu?.title === '友链' || menu?.name === '友链'
+  )
+  const friendLinks = friendMenu?.subMenus?.length
+    ? friendMenu.subMenus
+    : friendMenu
+      ? [friendMenu]
+      : []
+
   return (
     <footer className='relative flex-shrink-0 bg-white dark:bg-[#1a191d] justify-center text-center m-auto w-full leading-6  text-gray-600 dark:text-gray-100 text-sm'>
       {/* 颜色过度区 */}
@@ -44,38 +56,69 @@ const Footer = () => {
       <div
         id='footer-bottom'
         className='w-full flex flex-col bg-[#f1f3f7] dark:bg-[#21232A] border-t dark:border-t-[#3D3D3F]'>
-        {/* 个人站点入口 */}
-        <div
-          id='footer-sites'
-          className='flex flex-wrap justify-center items-center gap-x-4 gap-y-1 px-6 pt-4 pb-3 text-xs text-gray-500 dark:text-gray-400 border-b border-gray-200/70 dark:border-b-[#3D3D3F]'>
-          <span className='font-semibold text-gray-600 dark:text-gray-300'>
-            Ginon 站点
-          </span>
-          {GINON_SITES.map(site =>
-            site.href ? (
-              <a
-                key={site.name}
-                href={site.href}
-                target='_blank'
-                rel='noopener noreferrer'
-                title={site.desc}
-                className='hover:text-gray-800 dark:hover:text-gray-200 hover:underline underline-offset-2'>
-                {site.name}
-              </a>
-            ) : (
-              <span
-                key={site.name}
-                title={site.desc}
-                className='opacity-60 cursor-default'>
-                {site.name}
-                <span className='ml-0.5 text-[10px]'>（筹备中）</span>
-              </span>
-            )
-          )}
+        {/* 站点矩阵 / 友链：左右布局 */}
+        <div className='w-full max-w-[86rem] mx-auto px-6 pt-5 pb-4 flex flex-col md:flex-row text-center'>
+          {/* 左：个人站点入口 */}
+          <div id='footer-sites' className='flex-1 flex flex-col md:pr-8'>
+            <div className='font-semibold text-xs tracking-wider text-gray-600 dark:text-gray-300'>
+              Ginon 站点
+            </div>
+            <div className='mt-2 flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400'>
+              {GINON_SITES.map(site =>
+                site.href ? (
+                  <a
+                    key={site.name}
+                    href={site.href}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    title={site.desc}
+                    className='hover:text-gray-800 dark:hover:text-gray-200 hover:underline underline-offset-2'>
+                    {site.name}
+                  </a>
+                ) : (
+                  <span
+                    key={site.name}
+                    title={site.desc}
+                    className='opacity-60 cursor-default'>
+                    {site.name}
+                    <span className='ml-0.5 text-[10px]'>（筹备中）</span>
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+
+          {/* 右：友链（取自导航菜单「友链」及其子菜单） */}
+          <div className='flex-1 flex flex-col border-t md:border-t-0 md:border-l border-gray-200/70 dark:border-[#3D3D3F] mt-4 pt-4 md:mt-0 md:pt-0 md:pl-8'>
+            <div className='font-semibold text-xs tracking-wider text-gray-600 dark:text-gray-300'>
+              友链
+            </div>
+            <div className='mt-2 flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400'>
+              {friendLinks.length > 0 ? (
+                friendLinks.map((item, index) => {
+                  const href = item.href || item.slug || '#'
+                  const isExternal = /^https?:\/\//.test(href)
+                  return (
+                    <a
+                      key={item.id || index}
+                      href={href}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                      title={item.title || item.name}
+                      className='hover:text-gray-800 dark:hover:text-gray-200 hover:underline underline-offset-2'>
+                      {item.title || item.name || '友链'}
+                    </a>
+                  )
+                })
+              ) : (
+                <span className='opacity-60'>暂无</span>
+              )}
+            </div>
+          </div>
         </div>
 
         {/* 版权与备案信息 */}
-        <div className='w-full flex flex-col p-3 lg:flex-row justify-between px-6 items-center'>
+        <div className='w-full max-w-[86rem] mx-auto flex flex-col p-3 lg:flex-row justify-between px-6 items-center border-t border-gray-200/70 dark:border-[#3D3D3F]'>
           <div id='footer-bottom-left' className='text-center lg:text-start'>
             <PoweredBy />
             <div className='flex gap-x-1'>
