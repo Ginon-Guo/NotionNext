@@ -140,6 +140,10 @@ const Header = props => {
           --nav-line: rgba(105, 119, 181, 0.18);
           --nav-hover: rgba(99, 102, 241, 0.13);
           --nav-shadow: rgba(65, 76, 132, 0.12);
+          --nav-menu-bg: #f7f8ff;
+          --nav-menu-text: #28324c;
+          --nav-menu-hover: #e2e6ff;
+          --nav-menu-hover-text: #353ea8;
         }
 
         .dark #nav,
@@ -150,6 +154,10 @@ const Header = props => {
           --nav-line: rgba(170, 183, 235, 0.18);
           --nav-hover: rgba(165, 180, 252, 0.18);
           --nav-shadow: rgba(0, 0, 0, 0.24);
+          --nav-menu-bg: #242a42;
+          --nav-menu-text: #f1f3ff;
+          --nav-menu-hover: #39447a;
+          --nav-menu-hover-text: #ffffff;
         }
 
         #nav::before {
@@ -194,11 +202,28 @@ const Header = props => {
         }
 
         #nav #nav-mobile > div > ul {
-          background: var(--nav-glass);
+          background: var(--nav-menu-bg);
           border: 1px solid var(--nav-line);
           box-shadow: 0 8px 24px var(--nav-shadow);
           backdrop-filter: blur(18px) saturate(145%) !important;
           -webkit-backdrop-filter: blur(18px) saturate(145%);
+        }
+
+        #nav #nav-mobile > div > ul > li,
+        #nav #nav-mobile > div > ul > li a {
+          color: var(--nav-menu-text);
+        }
+
+        #nav #nav-mobile > div > ul > li:hover,
+        #nav #nav-mobile > div > ul > li:focus-within {
+          background: var(--nav-menu-hover);
+        }
+
+        #nav #nav-mobile > div > ul > li:hover,
+        #nav #nav-mobile > div > ul > li:hover a,
+        #nav #nav-mobile > div > ul > li:focus-within,
+        #nav #nav-mobile > div > ul > li:focus-within a {
+          color: var(--nav-menu-hover-text);
         }
 
         #nav .blog-nav-actions {
